@@ -7,7 +7,7 @@ Le changelog  documente les modifications associées à une version de l’API F
 
 <div style="display: flex; justify-content: center;">
   <p style="background-color: #ffcccc; border:1px solid grey; padding: 10px; max-width: 790px;">
-    Nous vous informons qu'à partir du 08 octobre 2026, les appels à l'API FHIR redirigeront par défaut sur la version 2. Le décommissionnement de l'API FHIR Version 1 sera effectif à partir de janvier 2027.
+    Nous vous informons qu'à partir du 1er trimestre 2027, les appels à l'API FHIR redirigeront par défaut sur la version 2. Le décommissionnement de l'API FHIR Version 1 sera effectif à partir de juin 2027.
   </p>
 </div>
 
