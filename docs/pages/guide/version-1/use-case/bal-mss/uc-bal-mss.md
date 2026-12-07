@@ -124,12 +124,12 @@ L’exécution de l’exemple de code peut donner un résultat équivalent :
 
 <div class="wysiwyg" markdown="1">
  * Schéma montrant le champs practitioner du PractitionerRole : 
-<img src="focus_postman_irisdp_bal_mss_per_centre_de_sante_1.png" alt="practitioner-ref">
+<img src="img/focus_postman_irisdp_bal_mss_per_centre_de_sante_1.png" alt="practitioner-ref">
 </div>
 
 <div class="wysiwyg" markdown="1">
  * Schéma montrant les champs BAL MSS, Type de BAL et Identifiant personne : 
-<img src="focus_postman_irisdp_bal_mss_per_centre_de_sante_2.png" alt="mailbox, mailbox-type, id-practitioner">
+<img src="img/focus_postman_irisdp_bal_mss_per_centre_de_sante_2.png" alt="mailbox, mailbox-type, id-practitioner">
 </div>
 
 
@@ -209,17 +209,17 @@ L’exécution de l’exemple de code peut donner un résultat équivalent :
 
 <div class="wysiwyg" markdown="1">
  * Schéma montrant les champs FINESS EG et Type d'établissement (géographique ou juridique) : 
-<img src="focus_postman_irisdp_liste_ephad_1.png" alt="Schéma montrant les champs FINESS EG et Type d'établissement (géographique ou juridique)">
+<img src="img/focus_postman_irisdp_liste_ephad_1.png" alt="Schéma montrant les champs FINESS EG et Type d'établissement (géographique ou juridique)">
 </div>
 <br/>
 <div class="wysiwyg" markdown="1">
  * Schéma montrant les champs Raison sociale, Code postal (département/région) et Id technique de l'entité juridique de rattachement : 
-<img src="focus_postman_irisdp_liste_ephad_2.png" alt="Schéma montrant Raison sociale + Code postal (département/région) + Id technique de l'entité juridique de rattachement">
+<img src="img/focus_postman_irisdp_liste_ephad_2.png" alt="Schéma montrant Raison sociale + Code postal (département/région) + Id technique de l'entité juridique de rattachement">
 </div>
 <br/>
 <div class="wysiwyg" markdown="1">
  * Schéma montrant les champs Organization.partof (lien vers l'entité juridique) et FINESS EJ : 
-<img src="focus_postman_irisdp_liste_ephad_3.png" alt="Schéma montrant Organization.partof + FINESS EJ">
+<img src="img/focus_postman_irisdp_liste_ephad_3.png" alt="Schéma montrant Organization.partof + FINESS EJ">
 </div>
 <br />
 

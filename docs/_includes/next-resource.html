@@ -1,19 +1,49 @@
-{% for item in site.data.menu.header[1].subfolderitems %}
-    {% if item.subfolderitems %}
-        {% for subitem in item.subfolderitems %}
-            {% if subitem.url == page.url and subitem.next-url %}
-                <hr class="mt-5">
-                <p class="text-right mt-5">
-                    <a href="{{subitem.next-url | relative_url }}" class=" btn btn--style1 btn--white">{{subitem.next-title}}</a>
-                </p>
-            {% endif %}
-        {% endfor %}
-    {% else %}
-        {% if item.url == page.url and item.next-url %}
-            <hr class="mt-5">
-            <p class="text-right mt-5">
-                <a href="{{item.next-url | relative_url }}" class=" btn btn--style1 btn--white">{{item.next-title}}</a>
-            </p>
-        {% endif %}
-    {% endif %}
-{% endfor %}
+{%- comment -%}
+    Boutons "Précédent" / "Suivant" en bas des pages de guide.
+    Pour chaque version (Guides > Version X), on aplatit le menu en une liste ordonnée
+    de pages (sections > pages), puis on retrouve la page courante pour en déduire
+    la page précédente et la page suivante.
+{%- endcomment -%}
+{%- assign guides_menu = site.data.menu.header | where: "title", "Guides" | first -%}
+{%- assign prev_page = nil -%}
+{%- assign next_page = nil -%}
+{%- assign found = false -%}
+{%- for version in guides_menu.subfolderitems -%}
+    {%- if found -%}{%- break -%}{%- endif -%}
+    {%- assign pages_list = "" | split: "" -%}
+    {%- for section in version.subfolderitems -%}
+        {%- if section.subfolderitems -%}
+            {%- assign pages_list = pages_list | concat: section.subfolderitems -%}
+        {%- else -%}
+            {%- assign pages_list = pages_list | push: section -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- for p in pages_list -%}
+        {%- if p.url == page.url -%}
+            {%- assign found = true -%}
+            {%- unless forloop.first -%}
+                {%- assign prev_index = forloop.index0 | minus: 1 -%}
+                {%- assign prev_page = pages_list[prev_index] -%}
+            {%- endunless -%}
+            {%- unless forloop.last -%}
+                {%- assign next_page = pages_list[forloop.index] -%}
+            {%- endunless -%}
+            {%- break -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- if prev_page or next_page %}
+<hr class="mt-5">
+<nav class="d-flex flex-wrap justify-content-between mt-5" aria-label="Navigation entre les pages">
+    <div class="mb-3">
+        {%- if prev_page %}
+        <a href="{{ prev_page.url | relative_url }}" class="btn btn--style1 btn--white" rel="prev">&larr; {{ prev_page.title }}</a>
+        {%- endif %}
+    </div>
+    <div class="mb-3 ml-auto">
+        {%- if next_page %}
+        <a href="{{ next_page.url | relative_url }}" class="btn btn--style1 btn--white" rel="next">{{ next_page.title }} &rarr;</a>
+        {%- endif %}
+    </div>
+</nav>
+{%- endif %}

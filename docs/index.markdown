@@ -27,7 +27,7 @@ En intégrant l'API Annuaire Santé dans votre système d'information, vous pouv
 - Filtrer et paginer les résultats
 </div>
 <p align="center">
-  <img src="./assets/img/home-schema.png" style="width:80%;">
+  <img src="./assets/img/schema-annuaire-sante.png" style="width:80%;">
 </p>
 
 
